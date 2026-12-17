@@ -1,0 +1,82 @@
+{
+  "extension": "@dougschaefer/waffle-house",
+  "version": "2026.12.17.1",
+  "reviewedAt": "2026-12-17T23:06:36Z",
+  "dimensions": [
+    {
+      "id": "credentials-secrets",
+      "verdict": "pass",
+      "note": "Only the locator's publicly embedded app key, discovered per run; nothing needs a vault."
+    },
+    {
+      "id": "logging-quality",
+      "verdict": "pass",
+      "note": "Entry and completion logs with placeholders; skipped posts and undated maps counted."
+    },
+    {
+      "id": "error-handling",
+      "verdict": "pass",
+      "note": "Per-image failures recorded and retried up to maxAttempts; clear JSON and HTTP errors with body excerpts; time-zone lookup guarded per store."
+    },
+    {
+      "id": "testing-completeness",
+      "verdict": "pass",
+      "note": "Method-level tests for sync (limit check, shrink guard, regional merge, write order) and extract across runs (dead image, sha reuse); synthetic-map, random-speck, glyph-fragment, PNG depth/size and hours tests. 38 tests."
+    },
+    {
+      "id": "idempotency-resilience",
+      "verdict": "pass",
+      "note": "Changes written before fleet; failed images retried without blocking others; a capped full sweep fails instead of writing."
+    },
+    {
+      "id": "api-contracts",
+      "verdict": "pass",
+      "note": "truncated detection; 429/5xx retried with Retry-After or exponential backoff (missing-header zero-wait bug fixed after re-review)."
+    },
+    {
+      "id": "resource-management",
+      "verdict": "pass",
+      "note": "PNG dimensions checked from IHDR before inflating; download stops at maxImageBytes; JPEG decoder memory capped; voting search samples at most 150 dots. JPEG decoding moved from jpeg-js 0.4.4 (unmaintained) to the maintained @jimp/jpeg-js 2.3.1 fork, same API, tests unchanged and passing; its combined permissive license is disclosed in the README."
+    },
+    {
+      "id": "published-surface-hygiene",
+      "verdict": "pass",
+      "note": "Only a public store page and address in fixtures; unofficial notice in README, JSDoc and manifest; dependency licensing disclosed."
+    },
+    {
+      "id": "schema-strictness",
+      "verdict": "pass",
+      "note": "No passthrough; all new fields written."
+    },
+    {
+      "id": "lifetime-gc",
+      "verdict": "pass",
+      "note": "map records expire after 180 days; fleet, changes and storm-status keep bounded versions."
+    },
+    {
+      "id": "crud-completeness",
+      "verdict": "na",
+      "note": "Read-only observers."
+    },
+    {
+      "id": "preflight-checks",
+      "verdict": "na",
+      "note": "No external mutation."
+    },
+    {
+      "id": "instance-names",
+      "verdict": "pass",
+      "note": "mapName adds a hash suffix when unsafe characters collapse."
+    },
+    {
+      "id": "data-access",
+      "verdict": "pass",
+      "note": "readResource for own state, readModelData across models."
+    },
+    {
+      "id": "version-upgrades",
+      "verdict": "na",
+      "note": "First release under this package."
+    }
+  ]
+}

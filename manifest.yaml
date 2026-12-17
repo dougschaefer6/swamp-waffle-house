@@ -1,0 +1,24 @@
+manifestVersion: 1
+name: "@dougschaefer/waffle-house"
+version: "2026.12.17.1"
+description: "Track Waffle House restaurant status, the informal 'Waffle House Index' of disaster severity. waffle-house-locator reads the chain's public store locator in one request for the whole fleet (about 2,100 stores) and maps each store to open, closed or unknown, keeping temporary closures with a reopen date apart as scheduled, checking open stores against their posted hours in their own time zone, and diffing each sync against the last. It refuses to write a full sync that comes back with far fewer stores than before, so a broken answer never reads as mass closures, and a regional sync during a storm merges into the full picture. waffle-house-storm-maps reads the chain's own green, yellow and red storm status map images (from posts gathered by @dougschaefer/x-posts, or from files) into per-store colors: it finds the dots by hue, aligns the map to the real store locations by voting over scale and offset, reads each store's dot, marks stores in overlapping dots ambiguous, and rejects any map whose fit misses its quality thresholds. Unofficial; not affiliated with Waffle House, Inc."
+license: MIT
+repository: https://github.com/dougschaefer6/swamp-waffle-house
+additionalFiles:
+  - README.md
+  - LICENSE.txt
+labels:
+  - waffle-house
+  - waffle-house-index
+  - disaster-response
+  - emergency-management
+  - store-status
+  - image-processing
+  - read-only
+models:
+  - waffle-house/locator.ts
+  - waffle-house/storm_maps.ts
+
+# Resolve models, workflows and skills relative to this manifest (repo-root layout).
+paths:
+  base: manifest
