@@ -233,7 +233,7 @@ function byStoreNumber(a: { storeNumber: string }, b: { storeNumber: string }) {
  */
 export const model = {
   type: "@dougschaefer/waffle-house-storm-maps",
-  version: "2026.12.17.1",
+  version: "2026.12.17.2",
   globalArguments: GlobalArgsSchema,
   resources: {
     map: {

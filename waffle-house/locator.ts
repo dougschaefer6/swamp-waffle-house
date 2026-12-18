@@ -215,7 +215,7 @@ async function resolveAppKey(g: GlobalArgs): Promise<string> {
 /** The locator status behavior. */
 export const model = {
   type: "@dougschaefer/waffle-house-locator",
-  version: "2026.12.17.1",
+  version: "2026.12.17.2",
   globalArguments: GlobalArgsSchema,
   resources: {
     fleet: {

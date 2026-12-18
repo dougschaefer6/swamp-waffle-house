@@ -9,12 +9,15 @@ This is unofficial. It isn't affiliated with or endorsed by Waffle House, Inc.,
 FEMA or the National Weather Service, and it reads only what Waffle House
 already publishes: its store locator and its storm status maps.
 
-There are two models. `waffle-house-locator` is the everyday heartbeat: is each
-store open, closed or unknown according to the locator, and is it inside its
-posted hours. `waffle-house-storm-maps` reads the colored maps Waffle House
-posts during big storms, which is the only public source for yellow.
+The package has two models. `waffle-house-locator` is the everyday heartbeat,
+answering whether each store is open, closed or unknown according to the locator
+and whether it is inside its posted hours, and `waffle-house-storm-maps` reads
+the colored maps Waffle House posts during big storms, which are the only public
+source for yellow.
 
 ## Installation
+
+The extension installs from the swamp registry like any other package.
 
 ```bash
 swamp extension pull @dougschaefer/waffle-house
@@ -22,15 +25,18 @@ swamp extension pull @dougschaefer/waffle-house
 
 ## waffle-house-locator
 
+The locator model needs no credentials or global arguments to get started, and a
+single `sync` reads the whole fleet.
+
 ```bash
 swamp model create @dougschaefer/waffle-house-locator waffle-house-locator
 swamp model method run waffle-house-locator sync
 ```
 
 `sync` makes one request to the locator's search endpoint, which returns every
-store within a radius (3,000 miles covers the whole fleet). It reads the public
-app key from a store page on each run, so a rotated key doesn't break it. Each
-store becomes:
+store within a radius (3,000 miles covers the whole fleet), and it reads the
+public app key from a store page on each run, so a rotated key doesn't break it.
+Each store is recorded with the fields below.
 
 | Field                                        | Meaning                                                                                                                                                                                                                         |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -40,14 +46,17 @@ store becomes:
 | `sourceStatus`                               | The locator's raw value, kept for audit.                                                                                                                                                                                        |
 
 Each sync also writes `changes-latest`, the stores added, removed or changed
-since the previous sync. Guards keep a bad answer out of your data: a full sync
-that returns under 90% of the previous store count fails instead of writing, as
-does one that returns exactly `limit` stores (it may have been cut off); a
-regional sync (smaller radius, for polling an affected area every few minutes)
-merges into the last full snapshot rather than replacing it. Hours in an
-unexpected format make that store's hours unknown rather than reading a day as
-closed, and a store with impossible coordinates gets no time zone instead of
+since the previous sync. A set of guards keeps a bad answer out of your data. A
+full sync that returns under 90% of the previous store count fails instead of
+writing, as does one that returns exactly `limit` stores (it may have been cut
+off); a regional sync (smaller radius, for polling an affected area every few
+minutes) merges into the last full snapshot rather than replacing it. Hours in
+an unexpected format make that store's hours unknown rather than reading a day
+as closed, and a store with impossible coordinates gets no time zone instead of
 failing the sync. 429 and 5xx answers are retried twice.
+
+The defaults point at the public locator, so the global arguments exist mainly
+for pinning the app key or identifying your deployment.
 
 | Global argument | Default                       | Purpose                               |
 | --------------- | ----------------------------- | ------------------------------------- |
@@ -149,4 +158,4 @@ and releases. PNG maps use [`fast-png`](https://www.npmjs.com/package/fast-png)
 
 ## License
 
-MIT
+Released under the MIT License.
